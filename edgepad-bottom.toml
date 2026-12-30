@@ -1,0 +1,8 @@
+# Saturn — нижняя кромка тачпада
+[[sliders]]
+zone = "bottom"
+step = 0.085
+right = ["qs", "-c", "saturn", "ipc", "--any-display", "call", "edge", "slide", "right"]
+left = ["qs", "-c", "saturn", "ipc", "--any-display", "call", "edge", "slide", "left"]
+on_release = ["qs", "-c", "saturn", "ipc", "--any-display", "call", "edge", "slide", "release"]
+on_cancel = ["qs", "-c", "saturn", "ipc", "--any-display", "call", "edge", "slide", "cancel"]
