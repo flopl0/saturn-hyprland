@@ -41,6 +41,8 @@ const screen5 = {x:0, y:0, activeWorkspace:{id:5}}
 const distant = {workspace:{id:5}, at:[-2357,-1125],size:[1440,756]}
 const rect = orbit.windowRect(distant,screen5,camera)
 assert.deepEqual({...rect},{x:780,y:445,w:360,h:189})
+assert.deepEqual({...orbit.windowRect({...distant,pinned:true},screen5,camera)},{x:-2357,y:-1125,w:1440,h:756})
+assert.deepEqual({...orbit.windowRect(distant,screen5,{...camera,workspace:2})},{x:-2357,y:-1125,w:1440,h:756})
 assert.deepEqual({...orbit.windowRect(distant,screen5,null)},{x:-2357,y:-1125,w:1440,h:756})
 assert.deepEqual({...orbit.windowRect({...distant,workspace:{id:2}},screen5,camera)},{x:-2357,y:-1125,w:1440,h:756})
 assert.deepEqual({...orbit.windowRect(distant,{...screen5,activeWorkspace:{id:2}},camera)},{x:-2357,y:-1125,w:1440,h:756})

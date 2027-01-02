@@ -38,7 +38,7 @@ function pose(i, count, phase, spin) {
 function windowRect(client, monitor, camera) {
     const mx = monitor?.x ?? 0, my = monitor?.y ?? 0
     const rect = {x:client.at[0]-mx, y:client.at[1]-my, w:client.size[0], h:client.size[1]}
-    if (client.workspace?.id === monitor?.activeWorkspace?.id
+    if (!client.pinned && client.workspace?.id === monitor?.activeWorkspace?.id
             && (!camera?.workspace || camera.workspace === client.workspace?.id)
             && camera?.active && camera.monitorX === mx && camera.monitorY === my
             && Number.isFinite(camera.scale) && camera.scale > 0
